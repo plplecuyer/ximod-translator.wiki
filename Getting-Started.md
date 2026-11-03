@@ -9,7 +9,7 @@ Each release on the [Releases](../releases) page ships:
 | Windows x64 | `XIMOD-Translator-<version>-setup.exe` | Installer (Program Files or per user, shortcuts, optional `.ximdb` association). Uninstalling never touches `%APPDATA%\XIMOD Translator`. |
 | Windows x64 | `XIMOD-Translator-<version>-windows-x86_64.zip` | Portable: unzip anywhere and run `ximod-translator.exe`. |
 | Linux x64 | `XIMOD-Translator-<version>-linux-x86_64.tar.gz` | Extract and run `ximod-translator`; a `.desktop` file is included. |
-| macOS (Apple Silicon and Intel) | `XIMOD-Translator-<version>-macos-universal.dmg` | One universal bundle for both architectures: drag *XIMOD Translator.app* to Applications. The bundle is not signed: on first launch, right-click the application ▸ Open, then confirm. |
+| macOS (Apple Silicon and Intel) | `XIMOD-Translator-<version>-macos-universal.dmg`, `…-macos-universal.app.zip` | One universal bundle for both architectures, as a disk image (with the README, licence and command-line examples) or as the bare bundle zipped: drag *XIMOD Translator.app* to Applications. The bundle is not signed: on first launch, right-click the application ▸ Open, then confirm. |
 
 Every package contains the two executables — the interface `ximod-translator` and the console `ximod-cli` — the assets (languages, fonts, data, spelling dictionaries), the manuals in `Manuals/` and the command-line examples in `docs/cli/`. **No vanilla game base is shipped**: you build them from your own game files (below).
 

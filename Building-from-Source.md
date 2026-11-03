@@ -55,6 +55,6 @@ Not in the repository (`.gitignore`): `target/`, the game and mod bases (`assets
 ## Continuous integration and releases
 
 - `.github/workflows/ci.yml`: build, `clippy -D warnings`, tests and the `gog-galaxy` build on Ubuntu 22.04, Windows and macOS 14, at every push and pull request.
-- `.github/workflows/release.yml`: on a tag `vX.Y.Z` that matches `Cargo.toml` (`packaging/check-version.sh`), builds Windows x64, Linux x64 and a universal macOS bundle (Apple Silicon and Intel, both compiled on the Apple Silicon runner and joined with `lipo`), stages the packages with `packaging/stage.sh` (both executables, assets without any base, manuals, `docs/cli/`), produces the ZIP and the Inno Setup installer, the tar.gz, the `.app` bundle and `.dmg`, and publishes the GitHub Release whose body is the matching section of `CHANGELOG.md` (`packaging/changelog-section.sh`).
+- `.github/workflows/release.yml`: on a tag `vX.Y.Z` that matches `Cargo.toml` (`packaging/check-version.sh`), builds Windows x64, Linux x64 and a universal macOS bundle (Apple Silicon and Intel, both compiled on the Apple Silicon runner and joined with `lipo`), stages the packages with `packaging/stage.sh` (both executables, assets without any base, manuals, `docs/cli/`), produces the ZIP and the Inno Setup installer, the tar.gz, the `.app` bundle as `.dmg` and `.app.zip`, and publishes the GitHub Release whose body is the matching section of `CHANGELOG.md` (`packaging/changelog-section.sh`).
 
 The macOS bundle is not signed or notarized (right-click ▸ Open on first launch).
