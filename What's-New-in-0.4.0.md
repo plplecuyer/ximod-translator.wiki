@@ -1,6 +1,21 @@
-# What's New in 0.3.1
+# What's New in 0.4.0
 
 Full details, in French, in `CHANGELOG.md`; the GitHub Release page of each tag carries its section.
+
+## 0.4.0 — 12 November 2026 (stage 3, lot 1: the grid and everyday editing)
+
+- **Session log.** *Help ▸ Log…* (`Ctrl+Shift+J`) and a *Log* button in the status bar, shown after the first operation, counting unread warnings and errors. It keeps each opening, the dictionary stack level by level, target and output changes, checks, every exported file and every message; filters by level, document and text; *Show the lines* puts the lines behind a filter chip; copy and save as tab-separated text. Each entry also goes to `logs/ximod.log`. `ximod-cli --verbose` prints it on stderr, `--log <file>` appends it to a file, `--json` adds it to the answer object. No key and no text sent online ever enters the log.
+- **Remembered choices.** Eight confirmation dialogs have a *Remember my choice* box, for the session or for good (`[Confirmations]` in `Config.ini`); *Settings ▸ General ▸ Remembered questions* lists them and asks them again.
+- **Sort by column.** A click on a header sorts the view (ascending, descending, file order); status sorts by the work left to do; case and accents do not separate texts; the order is a snapshot, editing a line does not move it. Exports keep the order of the file.
+- **"= source" filter.** A three-state button after the statuses: lines whose translation is the source, or the others; `ximod-cli check` reports them (`sameAsSource`).
+- **Marks in the grid.** A margin bar per line coloured by its gravest mark (red error, orange warning, violet spelling), an icon for the nature of the line (dialogue, book, script, message), and a rich tooltip on the Source and Translation cells: identity, the whole text, the length against the field's limit, the marks. *Anomalies* lists the marked lines.
+- **Transform the text.** *Tools ▸ Transform*: upper case (`Ctrl+Shift+U`), lower case (`Ctrl+Shift+L`), title case (`Ctrl+Shift+T`, with per-language exceptions in `title_case.json`), first letter, trim, add or remove a prefix or suffix. Tags, numbers, `%s` and line breaks are never touched; one undo step per command.
+- **Debugging export.** In the export dialog, *In-game debugging ▸ Prefix each text with its identifier* — `[FormID]`, `[REC:FLD]` or both — writes every displayed line with its identifier, so that a text seen in the game leads to its line. The document is never changed. The dialog also warns about lines whose translation already starts with an identifier. `ximod-cli export --ids formid|sig|both`.
+- **Outputs explained.** Each entry of the *Output* list has a one-sentence tooltip, repeated in the export confirmation; the entry that usually suits the open document is marked "(usual)". Nothing is preselected.
+- **Line endings at export.** Each exported translation takes the line endings of its source (CRLF or LF): a book typed or pasted with plain line feeds no longer changes the plugin's form. The mod dictionary keeps the text as typed.
+- **`Ctrl+G` to the site you choose.** Without an online service, `Ctrl+G` opens Google Translate (default), DeepL, ChatGPT, Claude or Perplexity (*Settings ▸ Online*); an assistant receives a translation instruction (languages, the line's tags and numbers to keep, answer only) followed by the line, also copied to the clipboard.
+- **Fixed in the acceptance test.** Skyrim's magic placeholders `<mag>`, `<dur>` and `<area>` are now checked tags: a translation that loses one is an error in the grid, the *Anomalies* filter and `ximod-cli check`, and they are protected in online translation.
+
 
 ## 0.3.1 — 29 October 2026
 

@@ -23,7 +23,8 @@ A plain INI file, written atomically, readable and editable by hand (the applica
 | `[Bases]`, `[Dictionaries]`, `[Games]` | Folders of the game and mod bases, the stack per language pair, detected game paths (locked or not) |
 | `[Editing]`, `[Columns]`, `[Statuses]` | Undo depth, propagation, column filters, optional columns, status colours |
 | `[Export]`, `[Output]`, `[Backup]`, `[History]` | Export options, copies of overwritten outputs, autosave, mod dictionary autosave, history |
-| `[Online]` | Service, endpoints, limits (characters, lines, requests per minute), protections, proxy, timeout — **never a key** |
+| `[Online]` | Service, endpoints, limits (characters, lines, requests per minute), protections, proxy, timeout, the page `Ctrl+G` opens without a service (`BrowserSite`) — **never a key** |
+| `[Confirmations]` | The answers remembered for good (*Remember my choice*) |
 | `[Quality]`, `[Fuzzy]`, `[Rules]`, `[Replace]`, `[Scan]`, `[Import]`, `[Scripts]`, `[Dialogues]`, `[Personal]`, `[Tools]` | The other features' settings |
 | `[RecentFiles]` | The recent files |
 

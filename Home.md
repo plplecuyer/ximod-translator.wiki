@@ -2,7 +2,7 @@
 
 **XIMOD Translator** is a desktop tool for translating mods of Bethesda games — Morrowind, Oblivion (and Oblivion Remastered), Skyrim (LE and SE/AE), Fallout 3, Fallout: New Vegas, Fallout 4, Fallout 76 and Starfield — on Windows, Linux and macOS. It is the companion of **XIMOD Architect**, written in Rust with the egui user interface, and its interface is available in 33 languages.
 
-Current version: **0.3.1** (29 October 2026). See [What's New in 0.3.1](What's-New-in-0.3.1).
+Current version: **0.4.0** (12 November 2026). See [What's New in 0.4.0](What's-New-in-0.4.0).
 
 ## What it does
 
@@ -25,7 +25,7 @@ Current version: **0.3.1** (29 October 2026). See [What's New in 0.3.1](What's-N
 | [Command Line](Command-Line) | ximod-cli: commands, batch files, return codes, API keys |
 | [Configuration](Configuration) | Portable or per-user mode, `Config.ini`, data folders, where nothing secret is stored |
 | [Building from Source](Building-from-Source) | Rust toolchain, system dependencies, features, CI and release workflows |
-| [What's New in 0.3.1](What's-New-in-0.3.1) | The 0.3.x releases and what comes next |
+| [What's New in 0.4.0](What's-New-in-0.4.0) | The 0.4.0 release and the earlier ones |
 
 ## Manuals
 

@@ -4,6 +4,8 @@
 
 One row per translatable text. Columns: **St** (status glyph and colour, `≠` for an ambiguous line, `[!]` for a quality anomaly), **GRUP** (record signature), **Field**, **EDID**, **Source**, **Translation** (edited in place), and the optional columns of *Options ▸ Columns*: status buttons, **Review**, **Provenance**, **Comment**, and **File** in the *All mods* tab. The grid is virtualized: a document of 60 000 lines scrolls like a short one.
 
+**Sorting**: a click on a column header sorts the view (ascending, descending, back to the file order); the status column sorts by the work left to do. The order is a snapshot — editing a line does not move it — and exports keep the order of the file. **Marks**: a bar in the left margin takes the colour of the line's gravest mark (red: error such as a lost tag or number; orange: warning such as a length over the limit or extra spaces; violet: a word the spell checker flagged); the St cell shows the nature of the line (dialogue ❝, book ▤, script ⚙, message ✉); the Source and Translation tooltips show the identity, the whole text, the length against the field's limit and the marks (*Options ▸ Columns ▸ Rich tooltips*).
+
 Editing: click in the Translation cell and type; `Enter` opens the **edit window** (source and translation side by side, the Vocabulary tab with the dictionaries' candidates and the concordance, instant translation `F9`, special characters shown on request, `Alt+→` / `Alt+←` to move between lines). `Ctrl+↓` validates the line and moves to the next one; `Ctrl+F8` copies the source; `Ctrl+C` / `Ctrl+V` copy and paste a translation (or paste into every selected line).
 
 Selection: click, `Ctrl`+click, `Shift`+click; the row menu (right click) applies to the selection — status, apply the dictionaries, add to the personal dictionary, propagate to the same source, translate online, concordance, history, filter on this record, this source or this speaker, book preview.
@@ -21,9 +23,13 @@ A line you type becomes *Validated* when you leave the cell; an automatic fill y
 
 ## Filters
 
-The filter bar combines, with AND: a text filter (in source, translation, EDID, signature or comment; regular expressions with `.*`), the status toggles, record and field lists, provenance, length bounds, *Anomalies*, *Ambiguous*, *Unique lines*, and per-column filters (`Ctrl+Shift+F`, a filter row under the headers). Chips remember a filter set from the row menu (this record, this speaker, this source). *Advanced search* (`Ctrl+Alt+F`) adds six combined criteria with regular expressions and captured groups compared between source and translation, with saved presets.
+The filter bar combines, with AND: a text filter (in source, translation, EDID, signature or comment; regular expressions with `.*`), the status toggles, record and field lists, provenance, length bounds, *Anomalies*, *Ambiguous*, *Unique lines*, and per-column filters (`Ctrl+Shift+F`, a filter row under the headers). The **= source** button (three states) keeps the lines whose translation is the source text, or the others. Chips remember a filter set from the row menu (this record, this speaker, this source). *Advanced search* (`Ctrl+Alt+F`) adds six combined criteria with regular expressions and captured groups compared between source and translation, with saved presets.
 
 The **Unique lines** view shows one line per distinct source text; what you translate there propagates to the duplicates. The status bar counts total, shown, unique and remaining lines.
+
+## Transform the text
+
+*Tools ▸ Transform* (and the row menu): upper case `Ctrl+Shift+U`, lower case `Ctrl+Shift+L`, title case `Ctrl+Shift+T`, first letter in capitals, trim the spaces, add or remove a prefix or a suffix. Only the translation changes; tags, numbers, `%s` and line breaks stay as they are. Title case leaves the small words of the target language in lower case (`assets/data/text/title_case.json`, editable in *Settings ▸ Advanced*). In the edit window the shortcuts act on the selection.
 
 ## Find and replace
 

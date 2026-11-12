@@ -17,11 +17,13 @@
 | **DSD (SKSE)** | A Dynamic String Distributor JSON, injected at launch by SKSE without redistributing the mod. | Skyrim SE / AE |
 | **Text file** | The translated interface file (MCM, INI, JSON…), in the target language next to the source file. | Text documents |
 
-The list offers only what the document's game accepts; the others are greyed with a tooltip. Before writing, the application asks once whether this is the right output for this game and mod (a dialog you can silence), and keeps a timestamped copy of any file it overwrites (*Settings ▸ Advanced ▸ Outputs*, *File ▸ Open the export backups folder*).
+The list offers only what the document's game accepts; the others are greyed with a tooltip. Each entry's tooltip says in one sentence what it produces, and the entry that usually suits the open document is marked *(usual)* — STRINGS for a localized plugin, otherwise Override patch, otherwise Full plugin (Morrowind) — without being chosen for you. Before writing, the application asks once whether this is the right output for this game and mod (a dialog you can silence), and keeps a timestamped copy of any file it overwrites (*Settings ▸ Advanced ▸ Outputs*, *File ▸ Open the export backups folder*).
 
 ## Which lines are exported
 
-The export dialog lists the statuses with their counts. By default **only Validated lines** are written; Pending, By similarity, Modified proposal and Custom can be added with a check box. For lines that are not exported, *Copy the source* writes the original text so that the game shows no empty field. The dialog also warns about lines the target encoding cannot write, forbidden line breaks, VMAD strings and the localization choice, and refuses to write while an error remains. The same policy is available to `ximod-cli export --statuses`.
+The export dialog lists the statuses with their counts. By default **only Validated lines** are written; Pending, By similarity, Modified proposal and Custom can be added with a check box. For lines that are not exported, *Copy the source* writes the original text so that the game shows no empty field. The dialog also warns about lines the target encoding cannot write, forbidden line breaks, VMAD strings and the localization choice, and refuses to write while an error remains. The same policy is available to `ximod-cli export --statuses`. Each exported translation takes the line endings of its source (CRLF or LF); the mod dictionary keeps the text as typed.
+
+**In-game debugging**: *Prefix each text with its identifier* writes every displayed line — its exported translation, or else its source — preceded by `[FormID]`, `[REC:FLD]` or both, cut to the field's limit after the prefix. The document is never changed and the export is noted in the log; never publish such a file. The dialog also counts the exported lines whose translation already starts with an identifier and shows them on request. `ximod-cli export --ids formid|sig|both` does the same.
 
 ## Quality before shipping
 
