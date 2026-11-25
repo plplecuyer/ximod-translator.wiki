@@ -20,7 +20,7 @@ cargo fmt --check
 
 The workspace has the main crate plus `ximod-games` (game and field tables), `ximod-fomod` (FOMOD reading and writing), `esm-explorer`, `bsa-explorer` and `swf-explorer` (readers for plugins, archives and Flash interface files). The feature `gog-galaxy` (`--features gog-galaxy`) compiles the SQLite reader of the GOG Galaxy and Lutris databases; the shipped binaries include it.
 
-Release builds take several minutes: the two executables embed the language-detection models (about 300 MB each today; a reduction is planned for stage 3, lot 2).
+Release builds take several minutes: `ximod-translator` embeds the 75 language-detection models (about 320 MB). `ximod-cli` is built too: under Linux and macOS it is the full command line, used by the tests (the packages ship a link to `ximod-translator` instead, made by `packaging/stage.sh`); under Windows it is the small console launcher that starts `ximod-translator.exe --ximod-cli`.
 
 ## Tests
 
@@ -38,7 +38,7 @@ About 570 tests (`cargo test --workspace`): the translation memory codecs (byte-
 
 ```
 src/            the library (tm, plugin, games, dict stack, export, online, i18n, cli…) and ui/
-src/bin/cli/    ximod-cli
+src/bin/cli/    ximod-cli (the Windows console launcher; the full command line elsewhere)
 ximod-games/ ximod-fomod/ esm-explorer/ bsa-explorer/ swf-explorer/   workspace crates
 assets/         locales, data, fonts, dictionaries (Hunspell), icons, images; bases/ stays empty on GitHub
 tests/          integration tests and fixtures

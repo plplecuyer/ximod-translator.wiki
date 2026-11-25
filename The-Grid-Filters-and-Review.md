@@ -52,3 +52,11 @@ The optional **Review** column is a second translation, for a reviewer, or for a
 ## Scripts and VMAD
 
 Script property strings (VMAD) are listed with the rest but **locked** by default: *Scripts ▸ Translate the VMAD strings of this file* unlocks them for a document, and each line can be locked or unlocked by hand. *Scripts ▸ Mod scripts…* shows the Papyrus sources shipped with the mod and the strings they display; `papyrus_rules.json` says which ones are translatable.
+
+## Right-to-left languages and Chinese
+
+A document whose source or target language is written right to left (Arabic, Persian, Urdu, Hebrew…) is shown in its visual order, letters joined and right-aligned, in the grid, the edit window, the concordance, the history and the checks; tags, parameters and numbers keep their place. Typing happens in logical order; in the edit window a *Preview* line above the field shows the result. Files always keep the logical order. For Chinese, *Tools ▸ Transform ▸ Simplified ↔ traditional Chinese…* converts the selection, the view or the document (standard, Taiwan, Hong Kong, and back) in one undo step; the export dialog can convert the output alone.
+
+## Shortcuts
+
+Every shortcut can be changed in *Settings ▸ Shortcuts* (click, press the new combination; Backspace removes it; conflicts are shown with a *Replace* button). If a shortcut does nothing, another program may take it for the whole system — the manual's appendix "Keyboard shortcuts" explains how to find which one (`XIMOD_KEY_LOG=1`).

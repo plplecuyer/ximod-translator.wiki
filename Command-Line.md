@@ -1,6 +1,6 @@
 # Command Line
 
-`ximod-cli` is the console executable shipped next to the interface. It uses the same library, the same `Config.ini` (or the one in the folder given to `--config`, never written), the same dictionary stack, the same statuses and the same writers: what it produces is byte for byte what the interface would produce with the same settings. It opens no window, so it runs on a server or in a continuous-integration job.
+`ximod-cli` is the command line shipped with the interface: under Linux and macOS a link to `ximod-translator`, which runs as the command line when it is started under that name; under Windows a small console launcher, `ximod-cli.exe`, which starts `ximod-translator.exe` in its console and returns its code (redirections, pipes and `Ctrl+C` work as with any console program). It uses the same library, the same `Config.ini` (or the one in the folder given to `--config`, never written), the same dictionary stack, the same statuses and the same writers: what it produces is byte for byte what the interface would produce with the same settings. It opens no window, so it runs on a server or in a continuous-integration job.
 
 ```
 ximod-cli <command> [options]
@@ -14,7 +14,7 @@ ximod-cli <command> [options]
 | `assist <file> [--glossary] [--patterns] [--derive] [--overwrite …] [--write-dict]` | Applies the offline assistants to the whole document (lines become Pending). |
 | `translate <file> --service <id> --max-chars <n> [--scope untranslated\|document] [--write-dict]` | Translates online within a budget of characters; refuses without `--max-chars`. |
 | `check <file> [--fail-on error\|warning] [--report <csv>]` | The quality checks, one line per finding; code 1 on errors (or on warnings with `--fail-on warning`). |
-| `export <file> --output strings\|hybrid\|override\|full\|dsd [--statuses …] [--strict] [--no-esl] [--ids formid\|sig\|both] -o <folder>` | Writes an output from the mod dictionary; `--ids` writes a debugging export with identifiers. |
+| `export <file> [--output strings\|hybrid\|override\|full\|dsd] [--statuses …] [--strict] [--no-esl] [--ids formid\|sig\|both] [--convert s2t\|s2tw\|s2hk] -o <folder>` | Writes an output from the mod dictionary; without `--output`, the output set for the game (`[Game.<id>]`); `--ids` writes a debugging export with identifiers; `--convert` converts simplified Chinese translations to traditional (standard, Taiwan, Hong Kong) in the output only. |
 | `manifest <folder> [--input <plugin>…] [-o <manifest.json>]` | Describes the outputs of a folder: sizes, CRC-32, lines, stack. |
 | `compare <A> <B> [--mode record\|text] [--fold] [--report <csv>] [--merge <ximdb> --prefer a\|b]` | Compares two dictionaries or translations, by record or by text; optional merge. |
 | `scan <folder> [--no-subdirs] [--scripts] [--report <csv>]` | What the stack would translate of every file in a folder. |
@@ -22,7 +22,7 @@ ximod-cli <command> [options]
 | `package <folder> [--name …] [--version …] [--author …] [--website …] [--description …] [--plugin <esp>] [--no-info] [-o <zip>]` | Packages the outputs with a FOMOD installer. |
 | `batch <batch.json>` | Chains the commands described in a batch file. |
 
-Common options: `--game <id>`, `--from <iso3>`, `--to <iso3>` (defaults: the file's header, then `Config.ini`), `--json` (one JSON object on stdout, messages on stderr), `--quiet`, `--verbose` (the session log on stderr), `--log <file>` (the session log appended to a file), `--lang <iso3>` (language of the messages, 33 available), `--no-color`, `--config <folder>`, `--help`. `ximod-cli <command> --help` prints the command's options.
+Common options: `--game <id>`, `--from <iso3>`, `--to <iso3>` (defaults: the file's header, then `Config.ini`, the settings of the game first), `--json` (one JSON object on stdout, messages on stderr), `--quiet`, `--verbose` (the session log on stderr), `--log <file>` (the session log appended to a file), `--lang <iso3>` (language of the messages, 33 available), `--no-color`, `--config <folder>`, `--help`. `ximod-cli <command> --help` prints the command's options.
 
 ## Return codes
 

@@ -1,6 +1,21 @@
-# What's New in 0.4.0
+# What's New in 0.5.0
 
 Full details, in French, in `CHANGELOG.md`; the GitHub Release page of each tag carries its section.
+
+## 0.5.0 — 24 November 2026 (stage 3, lot 2: languages, preferences, spell checker)
+
+- **egui 0.37 and the dependencies up to date.** Sharper text, complex scripts shaped by harfrust, native sub-menus that close when another entry is hovered and open on the side that has room. API keys saved by 0.4.0 are read as they are; the configuration folders do not move.
+- **Launch preparation in the background.** The main window opens right after the splash screen, even when the game dictionaries have to be built; the status bar shows "Preparing the game dictionaries: Skyrim SE (2 / 5)…". A file opened meanwhile receives its game dictionary as soon as it is ready, in one undo step. *Settings ▸ General ▸ Detect the games at startup* (`[Games] AutoDetectGames`) turns the detection off.
+- **Per-game preferences.** *Settings ▸ Settings for* chooses "All games" or one game; a game can keep its own source and target languages, output, open and export folders, "Also write the source STRINGS" and "Keep the original" (`[Game.<id>]` sections in `Config.ini`). A new file starts from the settings of its game; switching the game in the toolbar brings its own values. `ximod-cli` reads them too for the game given with `--game`.
+- **Configurable shortcuts.** *Settings ▸ Shortcuts*: search a command, click its shortcut and press a new combination, Backspace removes it, a conflict is shown with a *Replace* button, reserved combinations (Ctrl+C, Ctrl+V…) are refused, each line can go back to its original. Stored in `[Shortcuts]`. Useful when another program (AMD Software, IObit Uninstaller…) takes a combination for the whole system.
+- **Spell-check the source.** The spell checker window chooses the column — Translation or Source — and its dictionary; the dictionary chosen for a language (`[Spell] Dict_eng=en_GB`) serves both columns. The source is never rewritten: suggestions are shown, *Ignore* and *+ Dictionary* only. The violet margin bar and the tooltip cover both columns.
+- **Numbers compared by their value.** "250,000" in English and "250 000" in French are the same number for the checks and the grid marks; each language's decimal and thousands separators come from the CLDR. "2,5" is never "25".
+- **Find a country by its usual name.** The country picker finds "France", "FR" or "FRA" as well as "French Republic"; under each flag, the usual name of the country in the interface language, the official name and the codes in its tooltip.
+- **Right-to-left languages.** Arabic, Persian, Urdu, Hebrew… are shown in their visual order, letters joined, right-aligned, in the grid, the edit window, the concordance, the history and the checks; tags, parameters and numbers stay in place. Files keep the logical order. Typing happens in logical order, with a *Preview* line above the field of the edit window (egui's text field cannot yet place its cursor in right-to-left text). The interface itself is not yet available in Arabic.
+- **Simplified ↔ traditional Chinese.** *Tools ▸ Transform ▸ Simplified ↔ traditional Chinese…* converts the selection, the view or the document (standard, Taiwan with its expressions, Hong Kong, and back), tags and numbers untouched, in one undo step; the export dialog can convert the output only; `ximod-cli export --convert s2t|s2tw|s2hk`. Mandarin (`cmn`, "普通话") is now told apart from Chinese (`zho`, "中文").
+- **Update check.** Once a day at startup (and *Help ▸ Check for updates…*), the application asks GitHub for the latest release and shows a banner when a newer version exists. *Settings ▸ General ▸ Check for updates at startup* turns it off.
+- **Smaller packages.** Only the fonts the data cite are shipped (44 MB instead of 606), the game book fonts are no longer shipped (put your own in `assets/fonts/books`), and a single large executable: under Linux and macOS `ximod-cli` is a link to `ximod-translator`, under Windows `ximod-cli.exe` is a small console launcher. All 75 language-detection models are kept, so that any language can be added to a game.
+- **Fixed in the acceptance test.** Empty squares instead of "✔", "✖", "📖", "▾" and of the flag of a country not yet chosen; `Ctrl+C` did not stop `ximod-cli.exe`; the *Statuses ▾* button of a narrow status bar is now a menu; the settings of the first launch erased per-game sections; game dictionaries are built byte for byte the same from the same game files.
 
 ## 0.4.0 — 12 November 2026 (stage 3, lot 1: the grid and everyday editing)
 
@@ -46,4 +61,4 @@ The first complete version: all games from Morrowind to Starfield, STRINGS and l
 
 ## What comes next — stage 3
 
-"Comfort and special cases", in six lots: everyday grid and editing commodities (sorting, identical-to-source filter, row icons and margin bars, text transformations, a session journal, remembered dialog choices); right-to-left display (Arabic back in the interface), per-game preferences, per-field spell checking, an egui update and smaller binaries; translation variants per character and tags on lines; dictionary editing and two memory assistants; Fallout 76 archives, archive output and sorting-tag headers; voices, a 3D viewer and the integrated help.
+"Comfort and special cases" goes on with four lots: translation variants per character and tags on lines; dictionary editing and two memory assistants; Fallout 76 archives, archive output and sorting-tag headers; voices, a 3D viewer and the integrated help. The Arabic interface comes back once every label of the interface is drawn in right-to-left order.

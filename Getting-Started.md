@@ -11,7 +11,7 @@ Each release on the [Releases](../releases) page ships:
 | Linux x64 | `XIMOD-Translator-<version>-linux-x86_64.tar.gz` | Extract and run `ximod-translator`; a `.desktop` file is included. |
 | macOS (Apple Silicon and Intel) | `XIMOD-Translator-<version>-macos-universal.dmg`, `…-macos-universal.app.zip` | One universal bundle for both architectures, as a disk image (with the README, licence and command-line examples) or as the bare bundle zipped: drag *XIMOD Translator.app* to Applications. The bundle is not signed: on first launch, right-click the application ▸ Open, then confirm. |
 
-Every package contains the two executables — the interface `ximod-translator` and the console `ximod-cli` — the assets (languages, fonts, data, spelling dictionaries), the manuals in `Manuals/` and the command-line examples in `docs/cli/`. **No vanilla game base is shipped**: you build them from your own game files (below).
+Every package contains the interface `ximod-translator` and the command line `ximod-cli` (a link under Linux and macOS, a small console launcher under Windows), the assets (languages, the fonts the data cite, data, spelling dictionaries; the game book fonts are not shipped, put your own in `assets/fonts/books`), the manuals in `Manuals/` and the command-line examples in `docs/cli/`. **No vanilla game base is shipped**: you build them from your own game files (below).
 
 ## Portable or per user
 
@@ -30,7 +30,7 @@ The first start asks for the interface language (33 available) and offers to det
 1. Pick the **Target** language in the toolbar (by country). The **Game** and the **Source** are read from the file when it opens.
 2. Open the mod's plugin (*File ▸ Open…*, recent files, or drag and drop). The lines known to the game base, to the mod's own dictionary and to your personal dictionary are pre-filled.
 3. Click in the **Translation** column and type, line by line. A line you type becomes **Validated**; `Ctrl+Z` undoes; `Ctrl+↓` validates and moves to the next line. Filter on *To translate* to see what remains; review the pre-filled lines (*By similarity*, *Pending*) and validate them with `F5`.
-4. Check the spelling (*Options ▸ Spell checker…*) and run the quality checks (`F12`: tags, numbers, lengths, line breaks, encoding).
+4. Check the spelling of the translation — and of the source if you wish (*Options ▸ Spell checker…*, column *Source*) — and run the quality checks (`F12`: tags, numbers read in each language's own writing, lengths, line breaks, encoding).
 5. Choose the **Output** mode the game accepts — see [Export and Packaging](Export-and-Packaging) — then *File ▸ Export translation…*. Only Validated lines are exported by default; the dialog lets you include other statuses.
 6. Optionally *Tools ▸ Package a translation…* to produce a ZIP with a FOMOD installer and the manifest for Mod Organizer 2 or Vortex.
 

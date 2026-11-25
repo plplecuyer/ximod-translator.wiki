@@ -20,11 +20,15 @@ A plain INI file, written atomically, readable and editable by hand (the applica
 | `[General]` | Interface locale and country, theme, font size, number of recent files, toasts, translator name |
 | `[Translation]` | Source and target languages, output mode, default game, personal dictionary by default |
 | `[Window]` | Size and position of the main window and of every independent window |
-| `[Bases]`, `[Dictionaries]`, `[Games]` | Folders of the game and mod bases, the stack per language pair, detected game paths (locked or not) |
+| `[Bases]`, `[Dictionaries]`, `[Games]` | Folders of the game and mod bases, the stack per language pair, detected game paths (locked or not), detection at startup (`AutoDetectGames`) |
 | `[Editing]`, `[Columns]`, `[Statuses]` | Undo depth, propagation, column filters, optional columns, status colours |
 | `[Export]`, `[Output]`, `[Backup]`, `[History]` | Export options, copies of overwritten outputs, autosave, mod dictionary autosave, history |
 | `[Online]` | Service, endpoints, limits (characters, lines, requests per minute), protections, proxy, timeout, the page `Ctrl+G` opens without a service (`BrowserSite`) — **never a key** |
 | `[Confirmations]` | The answers remembered for good (*Remember my choice*) |
+| `[Game.<id>]` | The settings a game keeps of its own (source and target languages, output, open and export folders, source STRINGS, keep the original); absent = the common values (*Settings ▸ Settings for*) |
+| `[Shortcuts]` | The shortcuts you changed (`transform_upper=Ctrl+Alt+U`, `none` for a removed one); absent = the originals |
+| `[Spell]` | The dictionary chosen per language (`Dict_eng=en_GB`), for the source and the translation |
+| `[Update]` | The daily check for a newer version on GitHub (`CheckUpdates`), the date of the last check, the Nexus page shown as a second link |
 | `[Quality]`, `[Fuzzy]`, `[Rules]`, `[Replace]`, `[Scan]`, `[Import]`, `[Scripts]`, `[Dialogues]`, `[Personal]`, `[Tools]` | The other features' settings |
 | `[RecentFiles]` | The recent files |
 
@@ -44,4 +48,4 @@ API keys live in the system keyring (Windows Credential Manager, macOS Keychain,
 
 ## Interface languages
 
-33 languages in `assets/locales/<iso639-3>/main.ftl` (Fluent); the English file is the fallback. A missing or incomplete file degrades to English, never to a blank label. Arabic is shipped but withdrawn from the language list until right-to-left display lands (stage 3).
+33 languages in `assets/locales/<iso639-3>/main.ftl` (Fluent); the English file is the fallback. A missing or incomplete file degrades to English, never to a blank label. Arabic is shipped but withdrawn from the language list: documents are shown right to left since 0.5.0, but the labels of the interface are not yet.
