@@ -1,6 +1,12 @@
-# What's New in 0.5.0
+# What's New in 0.5.1
 
 Full details, in French, in `CHANGELOG.md`; the GitHub Release page of each tag carries its section.
+
+## 0.5.1 — 3 December 2026 (corrective)
+
+- **Copy and paste with other programs.** Since 0.5.0 (egui 0.37), `Ctrl+C` in a cell or in the edit window did not fill the system clipboard and `Ctrl+V` read nothing from it: a translation copied from Google Translate could not be pasted. Restored.
+- **Copy the source text.** In the grid, the text of the Source column can be selected with the mouse and copied (`Ctrl+C`); it still cannot be changed, and a click without a drag still selects the line.
+- **`Ctrl+G` with a long text.** Google Translate and DeepL now receive the text in the address of the page, also copied to the clipboard. A text longer than the page translates at once — 5,000 characters for Google Translate, which would otherwise cut it in the middle of a word, 1,500 for free DeepL; a book, for instance — goes in clean parts cut after a line break or a sentence: `Ctrl+G` opens the page with part 1 ("part 1 / 2" in the status bar), `Ctrl+G` again on the same line opens it with the next part.
 
 ## 0.5.0 — 24 November 2026 (stage 3, lot 2: languages, preferences, spell checker)
 

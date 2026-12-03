@@ -42,7 +42,7 @@ Lines filled by an assistant are *Pending*, with the assistant's name in their p
 - **Guard rails**: characters per request, lines per batch, requests per minute, a warning threshold per session, a timeout and a proxy; tags, numbers and line breaks are protected by placeholders and checked when the answer comes back. A whole document can be sent (`Ctrl+Shift+G`), interrupted at any time, and undone in one `Ctrl+Z`.
 - **Cache**: every answer is cached per service and language pair (`cache/online/`), so that the same text is never paid twice.
 - Translations received online are *Pending* and marked with the service in their provenance; they are not exported until you validate them.
-- **Without a service**, `Ctrl+G` opens the page chosen in *Settings ▸ Online*: Google Translate (default) or DeepL with the line, or an assistant — ChatGPT, Claude, Perplexity — with a translation instruction followed by the line, also copied to the clipboard. The assistants' address formats are not documented by their publishers and may change.
+- **Without a service**, `Ctrl+G` opens the page chosen in *Settings ▸ Online*: Google Translate (default) or DeepL with the line, or an assistant — ChatGPT, Claude, Perplexity — with a translation instruction followed by the line, also copied to the clipboard. A text longer than the page translates at once (5,000 characters for Google Translate, 1,500 for free DeepL) goes in parts cut after a line break or a sentence: `Ctrl+G` again on the same line opens the page with the next part. The assistants' address formats are not documented by their publishers and may change.
 
 ## Looking things up
 
