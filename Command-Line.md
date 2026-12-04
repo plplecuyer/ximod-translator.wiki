@@ -10,15 +10,15 @@ ximod-cli <command> [options]
 |---|---|
 | `info <file>` | Game, detected languages, lines per record type, mod dictionary state, interface files found. |
 | `import <file> --format <id> [-o <ximdb\|json>]` | Opens a text, JSON or XML file with a text format and writes the pivot or the dictionary. |
-| `apply <file> [--write-dict]` | Opens the file, applies the dictionary stack, reports what each level filled; `--write-dict` saves the mod dictionary. |
+| `apply <file> [--write-dict] [--variant <name> --load <file> [--match record\|text]] [--return <dictionary>]` | Opens the file, applies the dictionary stack, reports what each level filled; `--write-dict` saves the mod dictionary; `--variant … --load` fills a variant from a translated file; `--return` takes back a partial dictionary. |
 | `assist <file> [--glossary] [--patterns] [--derive] [--overwrite …] [--write-dict]` | Applies the offline assistants to the whole document (lines become Pending). |
 | `translate <file> --service <id> --max-chars <n> [--scope untranslated\|document] [--write-dict]` | Translates online within a budget of characters; refuses without `--max-chars`. |
-| `check <file> [--fail-on error\|warning] [--report <csv>]` | The quality checks, one line per finding; code 1 on errors (or on warnings with `--fail-on warning`). |
-| `export <file> [--output strings\|hybrid\|override\|full\|dsd] [--statuses …] [--strict] [--no-esl] [--ids formid\|sig\|both] [--convert s2t\|s2tw\|s2hk] -o <folder>` | Writes an output from the mod dictionary; without `--output`, the output set for the game (`[Game.<id>]`); `--ids` writes a debugging export with identifiers; `--convert` converts simplified Chinese translations to traditional (standard, Taiwan, Hong Kong) in the output only. |
+| `check <file> [--fail-on error\|warning] [--tag <names>] [--report <csv>]` | The quality checks, one line per finding; code 1 on errors (or on warnings with `--fail-on warning`). |
+| `export <file> [--output strings\|hybrid\|override\|full\|dsd] [--statuses …] [--strict] [--no-esl] [--ids formid\|sig\|both] [--convert s2t\|s2tw\|s2hk] [--no-perso] [--variants common\|all\|<names>] -o <folder>` | Writes an output from the mod dictionary; without `--output`, the output set for the game (`[Game.<id>]`); `--ids` writes a debugging export with identifiers; `--convert` converts simplified Chinese translations to traditional (standard, Taiwan, Hong Kong) in the output only. |
 | `manifest <folder> [--input <plugin>…] [-o <manifest.json>]` | Describes the outputs of a folder: sizes, CRC-32, lines, stack. |
 | `compare <A> <B> [--mode record\|text] [--fold] [--report <csv>] [--merge <ximdb> --prefer a\|b]` | Compares two dictionaries or translations, by record or by text; optional merge. |
 | `scan <folder> [--no-subdirs] [--scripts] [--report <csv>]` | What the stack would translate of every file in a folder. |
-| `convert <input> -o <output>` | Dictionary conversions (EET, SST, XML, pivot, `.ximdb`). |
+| `convert <input> [--tag <names> [--split [--format …]]] -o <output>` | Dictionary conversions (EET, SST, XML, pivot, `.ximdb`); `--tag` keeps the lines carrying those tags, `--split` writes one file per tag. |
 | `package <folder> [--name …] [--version …] [--author …] [--website …] [--description …] [--plugin <esp>] [--no-info] [-o <zip>]` | Packages the outputs with a FOMOD installer. |
 | `batch <batch.json>` | Chains the commands described in a batch file. |
 

@@ -6,7 +6,7 @@ Everything that fills a translation for you goes through the **Dictionaries** me
 
 | Level | Where | What it is |
 |---|---|---|
-| Mod dictionary | `assets/bases/mods/<Game>/<mod>_<SRC>-<DST>.ximdb` | The mod's own working file (format 4): translations, statuses, provenance, history. Written automatically. |
+| Mod dictionary | `assets/bases/mods/<Game>/<mod>_<SRC>-<DST>.ximdb` | The mod's own working file (format 5): translations, statuses, provenance, history, Perso, variants and tags. Written automatically. |
 | Personal dictionary | `dict/` in the configuration folder | Your own vocabulary, across mods and games of the same language pair. `Ctrl+M` adds the current line; the editor (*Dictionaries ▸ My personal dictionary…*) lets you correct it. |
 | Mod bases | `assets/bases/mods/<Game>/` | Other mods' dictionaries: an earlier version, a dependency, a translation you received. Converted from xTranslator or ESP-ESM Translator files if needed. |
 | Game base | `assets/bases/jeux/<Game>/` | The vanilla translation, built from your own game files, by identity (record and field) then by text only. |

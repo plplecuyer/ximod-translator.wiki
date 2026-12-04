@@ -53,9 +53,17 @@ The optional **Review** column is a second translation, for a reviewer, or for a
 
 Script property strings (VMAD) are listed with the rest but **locked** by default: *Scripts ▸ Translate the VMAD strings of this file* unlocks them for a document, and each line can be locked or unlocked by hand. *Scripts ▸ Mod scripts…* shows the Papyrus sources shipped with the mod and the strings they display; `papyrus_rules.json` says which ones are translatable.
 
+## Perso, variants and tags
+
+- **Perso** (*Options ▸ Columns ▸ Perso*): your own version of a line beside the shared translation. *Perso ▸ Use the Perso column* sends it to the game instead of the translation, which stays untouched; a *Perso:* filter finds those lines.
+- **Variants** (*Tools ▸ Document variants…*): up to eight named alternative translations, each with its column, its edit-window field and its output folder — Sim Settlements 2 for Nate and for Nora. *Dictionaries ▸ Load into a variant…* fills one from a translated file; ⚠ marks a variant whose translation changed since; *Variant:* filters.
+- **Tags** (line menu *Tags ▸*, *Tools ▸ Document tags…*): coloured names, several per line, and the reserved *Awaiting answer* tag with its question. The *Tags* filter includes or excludes each tag; *Dictionaries ▸ Export by tag…* and *Take back a partial dictionary…* share part of the work with a collaborator.
+
+All three are saved in the mod dictionary (format 5) and are undoable.
+
 ## Right-to-left languages and Chinese
 
-A document whose source or target language is written right to left (Arabic, Persian, Urdu, Hebrew…) is shown in its visual order, letters joined and right-aligned, in the grid, the edit window, the concordance, the history and the checks; tags, parameters and numbers keep their place. Typing happens in logical order; in the edit window a *Preview* line above the field shows the result. Files always keep the logical order. For Chinese, *Tools ▸ Transform ▸ Simplified ↔ traditional Chinese…* converts the selection, the view or the document (standard, Taiwan, Hong Kong, and back) in one undo step; the export dialog can convert the output alone.
+A document whose source or target language is written right to left (Arabic, Persian, Urdu, Hebrew…) is shown in its visual order, letters joined and right-aligned, in the grid, the edit window, the concordance, the history and the checks; tags, parameters and numbers keep their place. Typing happens in logical order; in the edit window a *Preview* line above the field shows the result. Files always keep the logical order. The interface itself can be shown in Arabic (*Settings ▸ General ▸ Interface language*), in reading order, without mirroring the layout. For Chinese, *Tools ▸ Transform ▸ Simplified ↔ traditional Chinese…* converts the selection, the view or the document (standard, Taiwan, Hong Kong, and back) in one undo step; the export dialog can convert the output alone.
 
 ## Shortcuts
 

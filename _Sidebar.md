@@ -1,7 +1,7 @@
-**XIMOD Translator 0.5.1**
+**XIMOD Translator 0.6.0**
 
 - [Home](Home)
-- [What's New in 0.5.1](What's-New-in-0.5.1)
+- [What's New in 0.6.0](What's-New-in-0.6.0)
 
 **Using it**
 

@@ -21,7 +21,7 @@ When a document opens, its lines are filled from a **stack** of dictionaries, in
 
 ## The mod dictionary
 
-The file `<mod>_<SRC>-<DST>.ximdb` (format 4, JSON) is the memory of your work on one mod. It is written automatically when you save or export (configurable), records each line's translation, status, provenance and history (`.ximhist`, append-only), and recognizes the plugin by its CRC-32 so that opening a newer version of the mod restores what still applies and flags what changed (*Dictionaries ▸ Mod update…*). Files written by the 0.2 versions (format 2) open without loss and are upgraded at their first save.
+The file `<mod>_<SRC>-<DST>.ximdb` (format 5, JSON) is the memory of your work on one mod. It is written automatically when you save or export (configurable), records each line's translation, status, provenance and history (`.ximhist`, append-only), and recognizes the plugin by its CRC-32 so that opening a newer version of the mod restores what still applies and flags what changed (*Dictionaries ▸ Mod update…*). It also keeps the Perso column, the variants and the tags. Files written by older versions (formats 2 to 4) open without loss and are upgraded at their first save; a format 4 file is first copied to `backups/` (a 0.5.x version that rewrites a format 5 file loses the variants, the Perso and the tags).
 
 ## Statuses
 

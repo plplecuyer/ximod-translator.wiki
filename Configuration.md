@@ -21,7 +21,7 @@ A plain INI file, written atomically, readable and editable by hand (the applica
 | `[Translation]` | Source and target languages, output mode, default game, personal dictionary by default |
 | `[Window]` | Size and position of the main window and of every independent window |
 | `[Bases]`, `[Dictionaries]`, `[Games]` | Folders of the game and mod bases, the stack per language pair, detected game paths (locked or not), detection at startup (`AutoDetectGames`) |
-| `[Editing]`, `[Columns]`, `[Statuses]` | Undo depth, propagation, column filters, optional columns, status colours |
+| `[Editing]`, `[Columns]`, `[Statuses]` | Undo depth, propagation, column filters, optional columns (`ShowPerso`, `ShowVariants`, `ShowTags`…), status colours |
 | `[Export]`, `[Output]`, `[Backup]`, `[History]` | Export options, copies of overwritten outputs, autosave, mod dictionary autosave, history |
 | `[Online]` | Service, endpoints, limits (characters, lines, requests per minute), protections, proxy, timeout, the page `Ctrl+G` opens without a service (`BrowserSite`) — **never a key** |
 | `[Confirmations]` | The answers remembered for good (*Remember my choice*) |
@@ -48,4 +48,4 @@ API keys live in the system keyring (Windows Credential Manager, macOS Keychain,
 
 ## Interface languages
 
-33 languages in `assets/locales/<iso639-3>/main.ftl` (Fluent); the English file is the fallback. A missing or incomplete file degrades to English, never to a blank label. Arabic is shipped but withdrawn from the language list: documents are shown right to left since 0.5.0, but the labels of the interface are not yet.
+33 languages in `assets/locales/<iso639-3>/main.ftl` (Fluent); the English file is the fallback. A missing or incomplete file degrades to English, never to a blank label. Arabic is offered since 0.6.0: the labels are shown in reading order (the layout is not mirrored); documents are shown right to left since 0.5.0.
